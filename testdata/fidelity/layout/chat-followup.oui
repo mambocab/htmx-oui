@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([CardHeader("T"), FollowUpBlock([FollowUpItem("Tell me more"), FollowUpItem("What else?")])])

@@ -1,0 +1,5 @@
+// lib: chat
+root = Card([s1, s2, s3])
+s1 = SectionBlock([])
+s2 = SectionBlock([SectionItem("a", "First", [Tabs([TabItem("t", "T", [CardHeader("in tab")])])]), SectionItem("b", "", [CardHeader("b")]), SectionItem("c", "Third", [Accordion([AccordionItem("q", "Q", [CardHeader("A")])])])], true)
+s3 = SectionBlock([SectionItem("x", "Flat one", []), SectionItem("y", "Flat two", [CardHeader("y")])], false)

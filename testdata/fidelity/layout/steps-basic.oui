@@ -1,0 +1,5 @@
+root = Stack([steps])
+steps = Steps([s1, s2, s3])
+s1 = StepsItem("Install", "Run `npm install` to get **deps**.")
+s2 = StepsItem("Configure", "Edit the config:\n\n- one\n- two")
+s3 = StepsItem("Done", "")

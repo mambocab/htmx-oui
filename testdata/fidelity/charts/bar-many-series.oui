@@ -1,0 +1,1 @@
+root = BarChart(["2021", "2022", "2023"], [Series("Alpha", [1, 2, 3]), Series("Beta", [2, 3, 4]), Series("Gamma", [3, 4, 5]), Series("Delta", [4, 5, 6]), Series("Epsilon", [5, 6, 7]), Series("Zeta", [6, 7, 8]), Series("Eta", [7, 8, 9]), Series("Theta", [8, 9, 10]), Series("Iota", [9, 10, 11]), Series("Kappa", [10, 11, 12])])

@@ -1,0 +1,17 @@
+{
+  "lightTheme": {
+    "background": "oklch(0.96 0.02 250 / 1)",
+    "foreground": "oklch(0.99 0.01 250 / 1)",
+    "interactiveAccentDefault": "oklch(0.55 0.2 145 / 1)",
+    "textNeutralPrimary": "oklch(0.25 0.05 260 / 1)",
+    "radiusM": "2px",
+    "defaultChartPalette": ["#7c3aed", "#db2777", "#f59e0b", "#10b981"],
+    "barChartPalette": ["#0f766e", "#ea580c"]
+  },
+  "darkTheme": {
+    "background": "oklch(0.2 0.03 250 / 1)",
+    "foreground": "oklch(0.26 0.03 250 / 1)",
+    "interactiveAccentDefault": "oklch(0.7 0.18 145 / 1)",
+    "defaultChartPalette": ["#a78bfa", "#f472b6", "#fbbf24", "#34d399"]
+  }
+}

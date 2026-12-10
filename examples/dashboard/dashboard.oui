@@ -1,0 +1,11 @@
+$month = ""
+$day = -1
+$endpoint = ""
+root = Stack([title, sales, trend, latency, picked])
+title = CardHeader("Widgets", "ChartJS draws with the bundled Chart.js, ZoomScatter with the bundled d3; Sparkline is plain SVG")
+sales = Card([CardHeader("Sales by month"), ChartJS("bar", salesData, null, 240, $month, @ToAssistant("Picked a month"))])
+salesData = {labels: ["Jan", "Feb", "Mar", "Apr"], datasets: [{label: "Sales", data: [12, 19, 7, 15]}]}
+trend = Card([CardHeader("Daily signups"), Sparkline([3, 5, 4, 8, 6, 9, 12], "Last 7 days", null, $day, @ToAssistant("Picked a day"))])
+latency = Card([CardHeader("Latency by payload", "Drag to pan, scroll to zoom, tap a point"), ZoomScatter(latencyPoints, "Payload (KB)", "Latency (ms)", null, $endpoint, @ToAssistant("Picked an endpoint"))])
+latencyPoints = [{x: 1.0, y: 26.0, label: "/login", group: "Web"}, {x: 1.4, y: 36.3, label: "/logout", group: "Mobile"}, {x: 1.8, y: 28.8, label: "/search", group: "Web"}, {x: 2.2, y: 25.8, label: "/cart", group: "Mobile"}, {x: 2.6, y: 39.6, label: "/checkout", group: "Web"}, {x: 3.0, y: 44.4, label: "/profile", group: "Mobile"}, {x: 3.4, y: 34.8, label: "/feed", group: "Web"}, {x: 3.8, y: 37.9, label: "/upload", group: "Mobile"}, {x: 4.2, y: 52.1, label: "/avatar", group: "Web"}, {x: 4.6, y: 50.8, label: "/settings", group: "Mobile"}, {x: 5.0, y: 42.3, label: "/export", group: "Web"}, {x: 5.4, y: 51.2, label: "/import", group: "Mobile"}, {x: 5.8, y: 62.8, label: "/billing", group: "Web"}, {x: 6.2, y: 56.3, label: "/invoice", group: "Mobile"}, {x: 6.6, y: 51.8, label: "/report", group: "Web"}, {x: 7.0, y: 64.9, label: "/notify", group: "Mobile"}, {x: 7.4, y: 71.4, label: "/inbox", group: "Web"}, {x: 7.8, y: 62.1, label: "/thread", group: "Mobile"}, {x: 8.2, y: 63.4, label: "/share", group: "Web"}, {x: 8.6, y: 77.8, label: "/comment", group: "Mobile"}, {x: 9.0, y: 78.2, label: "/like", group: "Web"}, {x: 9.4, y: 69.1, label: "/follow", group: "Mobile"}, {x: 9.8, y: 76.4, label: "/media", group: "Web"}, {x: 10.2, y: 89.1, label: "/sync", group: "Mobile"}]
+picked = TextContent("Month: " + $month + " · day index: " + $day + " · endpoint: " + $endpoint)

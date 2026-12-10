@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), BarChart("x", "y"), TextContent("after")])

@@ -1,0 +1,87 @@
+# Runs the justfile tiers (README, Development). Pull requests: `just pre-push --all` (the
+# pre-push suites on every file, a few minutes, no selection by what changed). Push and by hand:
+# `just ci`, split into one job per group (`just ci --group NAME`; `just list` shows the
+# groups), side by side, about 25 minutes from push to the last job. Nightly: `just nightly`,
+# the same groups plus the fidelity variants and the soak. Every job shares the setup in
+# .github/actions/setup; a failing job prints the end of each failed suite's log and its diff
+# files, and uploads the logs as an artifact.
+name: check
+
+on:
+  push:
+  pull_request:
+  schedule:
+    - cron: "17 4 * * *"
+  workflow_dispatch:
+
+concurrency:
+  group: check-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: true
+
+jobs:
+  pre-push:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      OUI_LOGS: ${{ github.workspace }}/check-logs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+      - name: just pre-push --all
+        run: just pre-push --all
+      - name: Failed suites
+        if: failure()
+        run: scripts/ci-failures.sh check-logs
+      - name: Upload failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-logs-pre-push
+          path: check-logs
+          if-no-files-found: ignore
+
+  # The groups come from scripts/check.sh, so the matrix and `just ci` cannot drift apart.
+  plan:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    outputs:
+      groups: ${{ steps.groups.outputs.groups }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: groups
+        run: echo "groups=$(scripts/check.sh --groups "$TIER")" >>"$GITHUB_OUTPUT"
+        env:
+          TIER: ${{ github.event_name == 'schedule' && 'nightly' || 'ci' }}
+
+  groups:
+    needs: plan
+    runs-on: ubuntu-24.04
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        group: ${{ fromJSON(needs.plan.outputs.groups) }}
+    name: ${{ github.event_name == 'schedule' && 'nightly' || 'ci' }} ${{ matrix.group }}
+    env:
+      TIER: ${{ github.event_name == 'schedule' && 'nightly' || 'ci' }}
+      OUI_LOGS: ${{ github.workspace }}/check-logs
+    steps:
+      - uses: actions/checkout@v4
+      - uses: ./.github/actions/setup
+        with:
+          browser: ${{ matrix.group != 'go' }}
+          java: ${{ matrix.group == 'formal' }}
+      - name: just ${{ env.TIER }} --group ${{ matrix.group }}
+        run: just "$TIER" --group "${{ matrix.group }}"
+      - name: Failed suites
+        if: failure()
+        run: scripts/ci-failures.sh check-logs
+      - name: Upload failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: check-logs-${{ env.TIER }}-${{ matrix.group }}
+          path: check-logs
+          if-no-files-found: ignore

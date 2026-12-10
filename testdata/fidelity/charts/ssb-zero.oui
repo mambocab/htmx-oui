@@ -1,0 +1,1 @@
+root = SingleStackedBarChart(["Yes", "No"], [0, 10])

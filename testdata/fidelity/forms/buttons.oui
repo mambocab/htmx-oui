@@ -1,0 +1,4 @@
+root = Stack([b1, b2, b3])
+b1 = Buttons([Button("One"), Button("Two", null, "secondary"), Button("Three", null, "tertiary", "destructive", "small")])
+b2 = Buttons([Button("Up"), Button("Down", null, "secondary")], "column")
+b3 = Buttons([Button("Row")], "row")

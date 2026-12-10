@@ -1,0 +1,2 @@
+$a = true
+root = Stack([Card([CardHeader("Page")]), Modal("Small one", $a, [CardHeader("Hello"), Separator(), Steps([StepsItem("x", "y")])], "sm")])

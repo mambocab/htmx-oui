@@ -1,0 +1,2 @@
+// width: 380
+root = HorizontalBarChart(["A very long category label that will certainly need to be truncated", "Short"], [Series("Value", [1234567, 89])])

@@ -1,0 +1,1 @@
+root = HorizontalBarChart(["Engineering", "Sales", "Marketing", "Support"], [Series("Headcount", [42, 28, 15, 20])])

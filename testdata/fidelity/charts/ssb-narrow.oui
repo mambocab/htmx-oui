@@ -1,0 +1,2 @@
+// width: 320
+root = SingleStackedBarChart(["Storage", "Compute", "Network", "Support"], [400, 900, 150, 250])

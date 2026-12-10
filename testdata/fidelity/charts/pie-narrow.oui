@@ -1,0 +1,2 @@
+// width: 360
+root = PieChart(["North", "South", "East", "West", "Central", "Overseas", "Online", "Other"], [40, 30, 20, 10, 8, 6, 4, 2])

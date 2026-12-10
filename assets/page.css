@@ -1,0 +1,4 @@
+/* The host page around #root. body is styled as on the fidelity oracle's page
+   (reference/src/page.html); html gets the background too, so overscroll shows it. */
+html, body { margin: 0; background: var(--openui-background); }
+body { padding: 16px; font-family: "Inter", sans-serif; }

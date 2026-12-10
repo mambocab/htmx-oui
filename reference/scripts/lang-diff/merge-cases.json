@@ -1,0 +1,74 @@
+[
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "a = TextContent(\"y\")"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "a = null"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "b = TextContent(\"new\")"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "root = Stack([a, b])\nb = TextContent(\"new\")"
+ ],
+ [
+  "// lib: chat\nroot = Card([a])\n// c\na = TextContent(\"x\") // t",
+  "a = TextContent(\"y\")"
+ ],
+ [
+  "",
+  "root = Stack([])\n// c\nx = 1"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  ""
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "```\na = TextContent(\"z\")\n```"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "garbage here"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")\n$s = 1\nq = Query(\"t\")",
+  "root = Stack([])"
+ ],
+ [
+  "a = TextContent(\"x\")\nb = 2",
+  "a = null"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "root = null"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "a = TextContent(\"unterminated"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "a = TextContent(\"1\")\na = TextContent(\"2\")"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\"x\")",
+  "a = null\na = TextContent(\"back\")"
+ ],
+ [
+  "root = Stack([a])\na = TextContent(\n  \"multi\"\n)",
+  "root = Stack([a,\n b])\nb = Card([\n])"
+ ],
+ [
+  "root = Stack([@Each(items, \"i\", TextContent(i))])\nitems = [1]",
+  "other = 1"
+ ],
+ [
+  "root = Stack([Button(\"x\", Action([@Run(q), @Set($v, 1)]))])\nq = Query(\"t\")\n$v = 0\nm = Mutation(\"t\")",
+  "z = 1"
+ ]
+]

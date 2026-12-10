@@ -1,0 +1,2 @@
+// lib: chat
+root = EditableTable("c", [{type: "text", key: "a", header: "A"}, {type: "number", key: "b", header: "B", width: 90}], [{id: "1", values: ["x", 1]}, {id: "2", values: ["y", 2.25]}])

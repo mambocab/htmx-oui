@@ -1,0 +1,5 @@
+# Parts of upstream's component libraries (assets/upstream/library-*.json) that no program
+# under testdata/fidelity uses, with the reason none can. reference/scripts/coverage-gate.mjs
+# fails on any other gap, and on a line here that programs now cover.
+# One per line: Component, Component.prop, Component.prop.key or Component.prop=value; a chat
+# library entry starts with "chat: ". Today every component, prop and enum value is used.

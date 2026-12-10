@@ -1,0 +1,4 @@
+// lib: chat
+root = Card([sb, sb2])
+sb = SectionBlock([SectionItem("a", "Intro", [CardHeader("Intro body")]), SectionItem("b", "Next", [CardHeader("Next body")])])
+sb2 = SectionBlock([SectionItem("c", "Flat", [CardHeader("Flat body")])], false)

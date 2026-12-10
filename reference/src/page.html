@@ -1,0 +1,13 @@
+<!doctype html>
+<html><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><link rel="stylesheet" href="openui.css"><style>body{margin:0;padding:16px;background:var(--openui-background);font-family:"Inter",sans-serif}</style></head>
+<body><div id="root"></div><script src="ref-bundle.js"></script>
+<script>
+window.renderRef = (src, lib, streaming) => new Promise((resolve) => {
+  const { React, createRoot, Renderer, libraries } = window.__Ref;
+  window.__events = [];
+  const root = createRoot(document.getElementById("root"));
+  root.render(React.createElement(Renderer, { response: src, library: libraries[lib || "default"], isStreaming: !!streaming,
+    onAction: (e) => window.__events.push(e) }));
+  setTimeout(resolve, 300);
+});
+</script></body></html>

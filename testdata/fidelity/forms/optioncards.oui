@@ -1,0 +1,6 @@
+root = Stack([o1, o2, o3, o4, o5])
+o1 = OptionCards("oc", "multiple", [OptionCard("1", "One", "first **bold**"), OptionCard("2", "Two"), OptionCard("3", "Three", null, null, true)])
+o2 = OptionCards("oc2", "single", [OptionCard("a", "A *it*", "sub"), OptionCard("b", "B")], null, "b")
+o3 = OptionCards("oc3", null, [OptionCard("a", "Only")])
+o4 = OptionCards("oc4", "multiple", [OptionCard("1", "1"), OptionCard("2", "2"), OptionCard("3", "3"), OptionCard("4", "4"), OptionCard("5", "5"), OptionCard("6", "6"), OptionCard("7", "7")], null, ["2", "7"])
+o5 = OptionCards("oc5", "single", [OptionCard("1", "1"), OptionCard("2", "2"), OptionCard("3", "3"), OptionCard("4", "4"), OptionCard("5", "5")])

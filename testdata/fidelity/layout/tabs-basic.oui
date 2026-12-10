@@ -1,0 +1,5 @@
+root = Stack([tabs])
+tabs = Tabs([t1, t2, t3])
+t1 = TabItem("overview", "Overview", [CardHeader("First tab", "sub"), Button("Go")])
+t2 = TabItem("details", "Details", [CardHeader("Second tab")])
+t3 = TabItem("more", "More", [])

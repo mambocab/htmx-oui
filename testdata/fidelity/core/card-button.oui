@@ -1,0 +1,3 @@
+root = Stack([c, row])
+c = Card([CardHeader("Hello", "World"), Button("Go"), Button("Delete", null, "secondary", "destructive", "small")])
+row = Stack([Card([CardHeader("A")], "sunk"), Card([CardHeader("B", "b")], "clear", "row", "l", "center", "between", true)], "row", "xl")

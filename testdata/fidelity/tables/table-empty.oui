@@ -1,0 +1,1 @@
+root = Stack([Table([Col("Empty", [])]), Table([]), Table([Col("A", []), Col("B", [])]), TextContent("after")])

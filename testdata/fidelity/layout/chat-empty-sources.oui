@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([CardHeader("Empty"), ListBlock([ListItem("L", "s", null, "Go", @ToAssistant("go"))])], [])

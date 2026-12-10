@@ -1,0 +1,3 @@
+// width: 420
+// hover-sel: g[data-state]
+root = RadarChart(["Customer satisfaction score", "Time to resolution in hours", "First contact resolution rate", "Agent utilization", "Escalation rate across all support tiers", "Cost"], [Series("Team", [8, 6, 7, 9, 3, 5])])

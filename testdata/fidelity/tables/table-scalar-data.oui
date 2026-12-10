@@ -1,0 +1,1 @@
+root = Stack([Table([Col("Scalar", "just one"), Col("Num", 42), Col("Null", null)]), Table([Col("Ten", [1,2,3,4,5,6,7,8,9,10])])])

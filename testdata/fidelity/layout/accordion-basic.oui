@@ -1,0 +1,4 @@
+root = Stack([acc])
+acc = Accordion([a1, a2])
+a1 = AccordionItem("one", "Section one", [CardHeader("Inside one"), Button("Act")])
+a2 = AccordionItem("two", "Section two", [CardHeader("Inside two")])

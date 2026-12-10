@@ -1,0 +1,1 @@
+root = AreaChart(["A", "B", "C", "D"], [Series("S", [4, 1, 3, 2]), Series("T", [1, 2, 1, 2])], "step")

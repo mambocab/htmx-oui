@@ -1,0 +1,2 @@
+$s = "true"
+root = Stack([Card([Tabs([TabItem("only", "Only tab", [Steps([StepsItem("a", "b")]), ListBlock([ListItem("x")])])])]), Carousel([[CardHeader("n")]], null), Modal("String true", $s, [CardHeader("shown")], "md")])

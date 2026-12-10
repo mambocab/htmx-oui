@@ -1,0 +1,2 @@
+$a = true
+root = Stack([Modal("Default size", $a, [Accordion([AccordionItem("q", "Question", [CardHeader("Answer")])])])])

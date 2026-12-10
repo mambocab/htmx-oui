@@ -1,0 +1,3 @@
+rows = [{name: "Fix bug", status: "open"}, {name: "Ship it", status: "closed"}]
+root = Table([Col("Task", rows.name), Col("Status", @Each(rows, "item", Tag(item.status, null, "sm", item.status == "open" ? "success" : "danger"))), Col("Act", @Each(rows, "t", Button("Edit", Action([@Set($x, t.name)]))), "action")])
+$x = ""

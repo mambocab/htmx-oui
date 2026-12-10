@@ -1,0 +1,3 @@
+// lib: chat
+root = Card([CardHeader("No sources"), TextContent("Cite [1]."), card2])
+card2 = Steps([StepsItem("One", "x")])

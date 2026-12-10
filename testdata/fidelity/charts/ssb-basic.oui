@@ -1,0 +1,1 @@
+root = SingleStackedBarChart(["Done", "In progress", "Todo"], [12, 5, 8])

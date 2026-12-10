@@ -1,0 +1,4 @@
+root = Stack([Stack([a, b, c], "row")])
+a = Image("Red image", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGM4YWNDI8QwavSo0aNGjxo9avSo0UPRaADvge4fs7EFMgAAAABJRU5ErkJggg==")
+b = Image("Broken image", "http://127.0.0.1:9/missing.png")
+c = Image("No src")

@@ -1,0 +1,5 @@
+root = Stack([a, b, c, d])
+a = EntityList([{left: "Name", right: "Ada"}, {left: "Age", right: "36", rightVariant: "number"}, {left: "**Bold** key", right: "`code`"}])
+b = EntityList([{left: "Subtotal", right: "$90", rightVariant: "number"}, {left: "Tax", right: "$9", rightVariant: "number"}], "default", {left: "Item", right: "Price"}, {left: "Total", right: "$99", rightVariant: "number"})
+c = EntityList([{left: "Small", right: "row"}], "small")
+d = EntityList([])

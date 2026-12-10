@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), Slider("x", "continuous", "0", "100"), TextContent("after")])

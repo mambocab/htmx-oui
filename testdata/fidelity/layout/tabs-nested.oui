@@ -1,0 +1,4 @@
+root = Stack([Card([tabs])])
+tabs = Tabs([TabItem("one", "One", [inner, Separator()]), TabItem("two", "Two", [CardHeader("2")])])
+inner = Tabs([TabItem("x", "Inner X", [acc]), TabItem("y", "Inner Y", [CardHeader("y")])])
+acc = Accordion([AccordionItem("p", "Panel", [Steps([StepsItem("S", "d")])])])

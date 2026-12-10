@@ -1,0 +1,2 @@
+// width: 360
+root = BarChart(["January", "February", "March", "April", "May", "June"], [Series("Visitors", [3200, 4100, 3900, 5200, 6100, 5800])], "grouped", "Month", "Visitors")

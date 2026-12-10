@@ -1,0 +1,1 @@
+root = AreaChart(["Only"], [Series("V", [5])], "natural", "", "", 200)

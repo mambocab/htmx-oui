@@ -1,0 +1,5 @@
+root = Stack([a, b, c, d])
+a = MarkDownRenderer("# Title\n\nSome *text* and a table:\n\n| a | b |\n|:--|--:|\n| 1 | 2 |\n\n```js\nconst x = 1;\n```")
+b = MarkDownRenderer("Clear variant", "clear")
+c = MarkDownRenderer("Card variant with **bold**", "card")
+d = MarkDownRenderer("Sunk variant\n\n> quote", "sunk")

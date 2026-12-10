@@ -1,0 +1,2 @@
+// lib: chat
+root = Table([Col("Name", ["Alice", "Bob"]), Col("Score", [9.5, 7], "number")])

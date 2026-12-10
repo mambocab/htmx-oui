@@ -1,0 +1,8 @@
+root = Stack([s1, s2, s3, s4, s5, s6, s7])
+s1 = Slider("vol", "continuous", 0, 100, null, [30])
+s2 = Slider("st", "discrete", 0, 10, 2, [2, 6], "Stepper")
+s3 = Slider("price", "continuous", 0, 5000, 100, [1000, 2500], "Price range")
+s4 = Slider("d1", "discrete", 1, 5, null, [3], "Rating")
+s5 = Slider("nod", "continuous", 10, 20)
+s6 = Slider("out", "continuous", 0, 10, null, [50], "Out of range")
+s7 = Slider("bad", "continuous", 0, 100, null, [80, 20], "Inverted")

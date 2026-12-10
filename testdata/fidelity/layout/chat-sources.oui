@@ -1,0 +1,3 @@
+// lib: chat
+root = Card([CardHeader("Many"), TextContent("See [1], [3] and [5].")], srcs)
+srcs = [{title: "One title that is long", sourceName: "Site one", url: "https://one.example.com/x"}, {title: "Two", sourceName: "Two", url: "not a url"}, {title: "Three", sourceName: "Three", url: "javascript:alert(1)"}, {title: "Four", sourceName: "Four", url: ""}, {title: "Five", sourceName: "Five", url: "https://five.example.org"}, {title: "Six", sourceName: "Six"}, {title: "Seven", sourceName: "Seven", url: "https://seven.example.net/"}]

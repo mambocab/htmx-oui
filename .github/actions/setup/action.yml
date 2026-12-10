@@ -1,0 +1,57 @@
+# The setup every check job shares: Go, Node, just, the reference packages and bundle, and,
+# when asked, Playwright's Chromium with the fonts the pages use, and Java with the TLA+ tools.
+name: setup
+description: Go, Node, just, the reference bundle, and optionally Chromium and Java
+inputs:
+  browser:
+    description: install Playwright's Chromium and the page fonts
+    default: "true"
+  java:
+    description: install Java and restore the TLA+ tools
+    default: "false"
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-go@v5
+      with:
+        go-version-file: go.mod
+        cache-dependency-path: go.sum
+
+    - uses: actions/setup-node@v4
+      with:
+        node-version: 22
+        cache: npm
+        cache-dependency-path: reference/package-lock.json
+
+    - uses: extractions/setup-just@v2
+      with:
+        just-version: 1.43.0
+
+    - name: Reference packages and bundle
+      shell: bash
+      working-directory: reference
+      run: |
+        npm ci
+        just ref-bundle
+
+    - name: Playwright, Chromium and fonts
+      if: inputs.browser == 'true'
+      shell: bash
+      run: |
+        npm i -g playwright@1.63.0
+        npx --yes playwright@1.63.0 install --with-deps chromium
+        echo "cores: $(nproc)"
+        for f in Inter sans-serif monospace "JetBrains Mono"; do echo "$f: $(fc-match "$f")"; done
+
+    - uses: actions/setup-java@v4
+      if: inputs.java == 'true'
+      with:
+        distribution: temurin
+        java-version: 21
+
+    - name: TLA+ tools cache
+      if: inputs.java == 'true'
+      uses: actions/cache@v4
+      with:
+        path: formal/.cache/tla2tools-1.7.4.jar
+        key: tla2tools-1.7.4

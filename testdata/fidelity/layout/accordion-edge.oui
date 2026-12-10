@@ -1,0 +1,4 @@
+root = Stack([a1, a2, a3])
+a1 = Accordion([AccordionItem("", "Empty value first", [CardHeader("never auto-opened")]), AccordionItem("x", "Second", [CardHeader("x")])])
+a2 = Accordion([])
+a3 = Accordion([AccordionItem("one", "", [CardHeader("no trigger text")]), AccordionItem("two", "Two", []), AccordionItem("three", "A very long trigger text that goes on and on to check wrapping behaviour of the accordion trigger in a narrow layout", [CardHeader("t")])])

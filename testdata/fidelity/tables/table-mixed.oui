@@ -1,0 +1,1 @@
+root = Table([Col("Label", ["a", 1, true, null, ["x", 2, null], {k: 1}]), Col("Short", ["only one"]), Col("Big", [1e21, 123456789.123, 0.1 + 0.2, -5, 1/3, 100])])

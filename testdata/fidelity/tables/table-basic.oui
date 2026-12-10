@@ -1,0 +1,1 @@
+root = Table([Col("Name", ["Alice", "Bob", "Carol"]), Col("Age", [31, 4.5, -0.000001], "number"), Col("Active", [true, false, null], "string")])

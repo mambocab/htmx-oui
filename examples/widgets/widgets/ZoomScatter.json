@@ -1,0 +1,32 @@
+{
+  "description": "Scatter plot drawn with the bundled d3; drag to pan, wheel or pinch to zoom. points: [{x, y, label?, group?}]; points of one group share a colour; labels show once a point has room. Tapping a small point zooms to it; tapping a labelled one writes its label to selected and fires onSelect. xLabel, yLabel: axis titles. height in px (default 280).",
+  "group": "Widgets",
+  "slots": ["Card"],
+  "notes": [
+    "- ZoomScatter suits many points to explore up close; for a few points prefer ScatterChart."
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "points": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "x": {"type": "number"},
+            "y": {"type": "number"},
+            "label": {"type": "string"},
+            "group": {"type": "string"}
+          },
+          "required": ["x", "y"]
+        }
+      },
+      "xLabel": {"type": "string"},
+      "yLabel": {"type": "string"},
+      "height": {"type": "number"},
+      "selected": {"type": "string", "bindable": true},
+      "onSelect": {"$ref": "#/$defs/ActionExpression"}
+    },
+    "required": ["points"]
+  }
+}

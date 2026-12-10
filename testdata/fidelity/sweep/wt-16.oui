@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), Accordion([1]), TextContent("after")])

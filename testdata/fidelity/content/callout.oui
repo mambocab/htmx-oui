@@ -1,0 +1,8 @@
+root = Stack([a, b, c, d, e, f, g])
+a = Callout("info", "Info title", "Info **description**")
+b = Callout("warning", "Warning", "Careful.")
+c = Callout("error", "Error", "Something failed.")
+d = Callout("success", "Saved", "All good.")
+e = Callout("neutral", "", "No title here")
+f = Callout("info", "Hidden", "Not shown", false)
+g = Callout("success", "Shown", "visible true", true)

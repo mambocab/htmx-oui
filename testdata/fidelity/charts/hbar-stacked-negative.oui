@@ -1,0 +1,1 @@
+root = HorizontalBarChart(["P", "Q", "R"], [Series("A", [5, -3, 2]), Series("B", [-4, 6, -1]), Series("C", [3, 2, -5])], "stacked")

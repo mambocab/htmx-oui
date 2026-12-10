@@ -1,0 +1,1 @@
+root = Stack([Stack([TextContent("a"), Button("b"), TextContent("c")], "column", "l", "end"), Stack([TextContent("a"), Button("b"), TextContent("c")], "diagonal"), Stack([TextContent("a"), Button("b"), TextContent("c")], "row", "m", "start", "start", "yes"), Stack([TextContent("a"), Button("b"), TextContent("c")], 1, 2, 3, 4, 5)])

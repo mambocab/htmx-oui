@@ -1,0 +1,49 @@
+# Builds and publishes htmx-oui releases (README, "Releasing").
+#   goreleaser release --snapshot --clean   build everything into dist/, publish nothing
+#   goreleaser release --clean              on a v* tag, with GITHUB_TOKEN: create the GitHub release
+version: 2
+
+project_name: htmx-oui
+
+builds:
+  - id: htmx-oui
+    main: ./cmd/htmx-oui
+    binary: htmx-oui
+    env:
+      - CGO_ENABLED=0
+    flags:
+      - -trimpath
+    ldflags:
+      - -s -w
+    goos: [linux, darwin, windows]
+    goarch: [amd64, arm64]
+
+archives:
+  - id: htmx-oui
+    formats: [tar.gz]
+    format_overrides:
+      - goos: windows
+        formats: [zip]
+    name_template: "{{ .ProjectName }}_{{ .Version }}_{{ .Os }}_{{ .Arch }}"
+    files:
+      - LICENSE
+      - README.md
+      - src: assets/NOTICE.md
+        dst: NOTICE.md
+      - skills/**/*
+      - extras/*.md
+
+checksum:
+  name_template: checksums.txt
+  algorithm: sha256
+
+changelog:
+  disable: true
+
+release:
+  github:
+    owner: mambocab
+    name: htmx-oui
+  draft: true
+  footer: |
+    Checksums are in `checksums.txt`. Third-party licenses are in `NOTICE.md` in each archive.

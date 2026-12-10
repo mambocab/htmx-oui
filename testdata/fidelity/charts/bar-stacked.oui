@@ -1,0 +1,1 @@
+root = BarChart(["Q1", "Q2", "Q3"], [Series("North", [10, 20, 30]), Series("South", [15, 5, 25]), Series("East", [8, 12, 4])], "stacked")

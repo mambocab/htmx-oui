@@ -1,0 +1,3 @@
+root = Stack([car, car2])
+car = Carousel([[CardHeader("Slide 1", "a")], [CardHeader("Slide 2")], [CardHeader("Slide 3")], [CardHeader("Slide 4")], [CardHeader("Slide 5")]])
+car2 = Carousel([[CardHeader("Only")]], "sunk")

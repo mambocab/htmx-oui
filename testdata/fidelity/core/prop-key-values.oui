@@ -1,0 +1,3 @@
+root = Stack([t, b])
+t = EditableTable("widths", [{type: "text", key: "a", header: "True", width: true}, {type: "text", key: "b", header: "String", width: "60"}, {type: "text", key: "c", header: "Word", width: "wide"}, {type: "text", key: "d", header: "Array", width: [90]}, {type: "text", key: "e", header: "Negative", width: -5}], [{id: "1", values: ["a", "b", "c", "d", "e"]}])
+b = Stack([IconButton("Array variant", Icon("plus"), null, ["primary"], ["small"]), IconButton("Odd variant", Icon("plus"), null, ["1500", 2500]), Button("Array size", null, "primary", "normal", ["small"]), Button("Odd array size", null, "secondary", "normal", [null, 20]), Button("Array variant", null, ["secondary"])], "row", ["l"], ["center"])

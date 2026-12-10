@@ -1,0 +1,1 @@
+root = BarChart(["Jan", "Feb", "Mar", "Apr"], [Series("Revenue", [120, 200, 150, 80]), Series("Cost", [60, 90, 110, 40])])

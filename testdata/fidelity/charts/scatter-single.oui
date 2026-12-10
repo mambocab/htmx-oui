@@ -1,0 +1,1 @@
+root = ScatterChart([ScatterSeries("One", [Point(5, 5)])])

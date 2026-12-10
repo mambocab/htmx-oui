@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), EntityList("x"), TextContent("after")])

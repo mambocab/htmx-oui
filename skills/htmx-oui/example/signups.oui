@@ -1,0 +1,4 @@
+$day = -1
+root = Stack([trend, picked])
+trend = Card([CardHeader("Daily signups"), Sparkline([3, 5, 4, 8, 6, 9, 12], "Last 7 days", null, $day, @ToAssistant("Picked a day"))])
+picked = TextContent("Day index: " + $day)

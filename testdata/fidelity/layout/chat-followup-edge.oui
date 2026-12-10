@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([FollowUpBlock([]), FollowUpBlock([FollowUpItem(""), FollowUpItem("A rather long follow up question that may wrap onto a second line in the card layout")])])

@@ -1,0 +1,6 @@
+root = Stack([f])
+f = Form("contact", btns, [c1, c2, c3])
+c1 = FormControl("Name", Input("name", "Your name", "text", {required: true}), "hint here")
+c2 = FormControl("Bio", TextArea("bio", "About", 4))
+c3 = FormControl("Country", Select("country", [SelectItem("us", "USA"), SelectItem("uk", "UK")], "Pick", null, null, "small"))
+btns = Buttons([Button("Submit"), Button("Cancel", null, "secondary")])

@@ -1,0 +1,7 @@
+root = Stack([Stack([a, b, c, d, e, f], "row")])
+a = Icon("rocket")
+b = Icon("circle-check")
+c = Icon("CircleCheck")
+d = Icon("not-an-icon-zzz", "finance")
+e = Icon("nope-nope")
+f = Icon("")

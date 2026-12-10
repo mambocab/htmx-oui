@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), Table("x"), TextContent("after")])

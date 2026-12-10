@@ -1,0 +1,1 @@
+root = RadarChart(["A", "B", "C", "D", "E", "F"], [Series("S", [5, null, 4, 3, null, 2]), Series("T", [2, 3, 4, null, 5, 6])])

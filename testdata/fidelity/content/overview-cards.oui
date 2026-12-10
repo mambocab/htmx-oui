@@ -1,0 +1,8 @@
+root = Stack([a, b, c, d])
+a = OverviewCardBlock([o1, o2, o3])
+o1 = OverviewCardItem("rev", IconText(Icon("dollar-sign"), "success", "m", "Revenue", "This month"), MetricIndicatorInline("$12k", "vs last", {direction: "up", value: 8}))
+o2 = OverviewCardItem(null, ImageText("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGOwqThBI8QwavSo0aNGjxo9avSo0UPRaABdL3rOQwPPywAAAABJRU5ErkJggg==", null, "Users"), MetricIndicatorInline("1,024"))
+o3 = OverviewCardItem(null, Text("text", "Plain top", "sub"))
+b = OverviewCardBlock([o1, o2], "grid", true, @ToAssistant("details"))
+c = OverviewCardBlock([o1, o2, o3, o1, o2], "grid", false, null, 4)
+d = OverviewCardBlock([o1, o2, o3, o1, o2, o3, o1], "carousel")

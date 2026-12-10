@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([Steps([StepsItem("Plan", "Write a *plan* with [a link](https://example.com)."), StepsItem("Ship", "Done.")]), ListBlock([ListItem("One", "s1"), ListItem("Two", "s2")], "number", "default"), Separator()], [{title: "Only", sourceName: "only.example", url: "https://only.example"}])

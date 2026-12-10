@@ -1,0 +1,14 @@
+reference/node_modules/
+/htmx-oui
+/dist/
+*.test
+reference/dist/
+formal/.cache/
+formal/states/
+testdata/fidelity/**/*.diff.png
+testdata/fidelity/**/*.diff.txt
+testdata/fidelity/**/*.ours.png
+testdata/fidelity/**/*.ref.png
+testdata/fidelity/**/*.ours.html
+testdata/fidelity/**/*.ref.html
+/htmx-oui-*

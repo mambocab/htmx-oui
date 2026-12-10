@@ -1,0 +1,38 @@
+{
+  "description": "A Chart.js chart. type: \"bar\"|\"line\"|\"pie\"|\"doughnut\"|\"radar\"|\"polarArea\"|\"scatter\"|\"bubble\". data is Chart.js data: {labels: [...], datasets: [{label: \"Sales\", data: [1, 2, 3]}]}. options is a Chart.js options object (optional). height in px (default 260). Clicking a data point writes its label to selected and fires onSelect.",
+  "group": "Widgets",
+  "slots": ["Card"],
+  "notes": [
+    "- ChartJS takes Chart.js config objects as written in Chart.js docs; prefer the built-in charts (BarChart, LineChart...) unless you need a Chart.js feature.",
+    "- Read clicks with a $variable: $picked = \"\", ChartJS(\"bar\", data, null, null, $picked, @ToAssistant(\"picked a bar\"))."
+  ],
+  "props": {
+    "type": "object",
+    "properties": {
+      "type": {"type": "string", "enum": ["bar", "line", "pie", "doughnut", "radar", "polarArea", "scatter", "bubble"]},
+      "data": {
+        "type": "object",
+        "properties": {
+          "labels": {"type": "array", "items": {"type": ["string", "number"]}},
+          "datasets": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "label": {"type": "string"},
+                "data": {"type": "array", "items": {}}
+              },
+              "required": ["data"]
+            }
+          }
+        },
+        "required": ["datasets"]
+      },
+      "options": {"type": "object", "additionalProperties": {}},
+      "height": {"type": "number"},
+      "selected": {"type": "string", "bindable": true},
+      "onSelect": {"$ref": "#/$defs/ActionExpression"}
+    },
+    "required": ["type", "data"]
+  }
+}

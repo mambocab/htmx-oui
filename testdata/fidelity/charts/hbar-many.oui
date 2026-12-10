@@ -1,0 +1,1 @@
+root = HorizontalBarChart(["Alabama", "Alaska", "Arizona", "Arkansas", "California", "Colorado", "Connecticut", "Delaware", "Florida", "Georgia", "Hawaii", "Idaho"], [Series("Population (M)", [5.0, 0.7, 7.3, 3.0, 39.0, 5.8, 3.6, 1.0, 22.2, 10.9, 1.4, 1.9])])

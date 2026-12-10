@@ -1,0 +1,3 @@
+// hover-sel: .openui-stacked-legend__item
+// click: .openui-stacked-legend-show-more-button
+root = PieChart(["Apples", "Bananas", "Cherries", "Dates", "Elderberries", "Figs", "Grapes", "Honeydew", "Kiwis", "Lemons"], [30, 25, 20, 15, 12, 10, 8, 6, 4, 2])

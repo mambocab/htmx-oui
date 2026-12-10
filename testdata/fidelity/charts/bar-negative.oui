@@ -1,0 +1,1 @@
+root = BarChart(["Mon", "Tue", "Wed", "Thu", "Fri"], [Series("Profit", [12, -8, 5, -15, 20]), Series("Loss", [-3, 4, -6, 2, -1])], "grouped", "Day", "Amount")

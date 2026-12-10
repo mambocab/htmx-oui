@@ -1,0 +1,16 @@
+{
+  "description": "Small inline line chart drawn as SVG, no library. values: numbers. Clicking a point writes its index to selected and fires onSelect.",
+  "group": "Widgets",
+  "slots": ["Card"],
+  "props": {
+    "type": "object",
+    "properties": {
+      "values": {"type": "array", "items": {"type": "number"}},
+      "label": {"type": "string"},
+      "color": {"type": "string"},
+      "selected": {"type": "number", "bindable": true},
+      "onSelect": {"$ref": "#/$defs/ActionExpression"}
+    },
+    "required": ["values"]
+  }
+}

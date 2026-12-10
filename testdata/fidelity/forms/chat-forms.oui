@@ -1,0 +1,13 @@
+// lib: chat
+root = Card([f, s1, ch, oc, dp])
+f = Form("cf", Buttons([Button("Send", Action([@ToAssistant("Send")])), Button("Cancel", null, "secondary")]), [c1, c2, c3, c4, c5, c6])
+c1 = FormControl("Name", Input("name", "Your name", "text", {required: true}), "We need it")
+c2 = FormControl("Notes", TextArea("notes", "Notes", 4))
+c3 = FormControl("Country", Select("country", [SelectItem("us", "USA"), SelectItem("uk", "UK")], "Choose"))
+c4 = FormControl("Extras", CheckBoxGroup("extras", [CheckBoxItem("Wifi", "fast", "wifi", true), CheckBoxItem("TV", "", "tv")]))
+c5 = FormControl("Size", RadioGroup("size", [RadioItem("S", "", "s"), RadioItem("M", "", "m")], "m"))
+c6 = FormControl("Toggles", SwitchGroup("tg", [SwitchItem("Dark", "theme", "dark", true)], "card"))
+s1 = Slider("price", "continuous", 0, 1000, 50, [100, 700], "Price")
+ch = Chips("tags", "multiple", [ChipItem("a", "Alpha"), ChipItem("b", "Beta")], null, ["b"])
+oc = OptionCards("plan", "single", [OptionCard("f", "Free", "no cost"), OptionCard("p", "Pro", "**more**")], null, "p")
+dp = DatePicker("when", "range", null, {from: "2024-05-01"})

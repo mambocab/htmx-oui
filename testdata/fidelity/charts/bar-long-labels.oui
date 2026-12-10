@@ -1,0 +1,1 @@
+root = BarChart(["Customer acquisition cost", "Monthly recurring revenue per account", "Churn", "Net promoter score across all regions"], [Series("Value", [30, 45, 12, 60])])

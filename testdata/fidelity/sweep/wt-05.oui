@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), Button(7), TextContent("after")])

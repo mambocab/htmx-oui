@@ -1,0 +1,1 @@
+root = HorizontalBarChart(["P", "Q", "R", "S"], [Series("Delta", [12, -7, 3, -15])])

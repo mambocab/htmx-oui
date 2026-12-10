@@ -1,0 +1,38 @@
+{
+  "name": "htmx-oui-reference",
+  "private": true,
+  "type": "module",
+  "description": "Upstream OpenUI reference harness used only for generating embedded assets and fidelity tests.",
+  "dependencies": {
+    "@openuidev/lang-core": "^1.3.0",
+    "@openuidev/react-headless": "^0.20.3",
+    "@openuidev/react-lang": "^1.3.0",
+    "@openuidev/react-ui": "^0.20.3",
+    "chart.js": "^4.6.3",
+    "d3": "^7.9.2",
+    "d3-scale": "^4.0.3",
+    "d3-selection": "^3.0.1",
+    "d3-shape": "^3.2.1",
+    "esbuild": "^0.28.2",
+    "htmx-ext-sse": "^2.2.4",
+    "htmx.org": "^2.0.11",
+    "idiomorph": "^0.8.0",
+    "pixelmatch": "^8.0.0",
+    "pngjs": "^7.0.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "zod": "^4.6.7",
+    "zustand": "^4.5.7"
+  },
+  "scripts": {
+    "build:ssr": "node scripts/build-ssr.mjs",
+    "gen:textjs-fixtures": "node scripts/gen-textjs-fixtures.mjs",
+    "check:textjs": "node scripts/check-textjs.mjs",
+    "textjs": "npm run build:ssr && npm run gen:textjs-fixtures && npm run check:textjs",
+    "build:charts": "node scripts/build-charts.mjs",
+    "test:charts": "node scripts/test-charts.mjs",
+    "fidelity:charts": "node scripts/charts-fidelity.mjs",
+    "diff:charts": "node scripts/charts-diff.mjs",
+    "diff:lang": "node scripts/lang-diff/lang-diff.mjs"
+  }
+}

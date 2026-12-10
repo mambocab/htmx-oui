@@ -1,0 +1,2 @@
+root = Stack([CardHeader("A"), Separator(), CardHeader("B"), Separator("horizontal", false), row])
+row = Stack([CardHeader("L"), Separator("vertical"), CardHeader("R"), Separator("vertical", true)], "row")

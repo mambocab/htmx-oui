@@ -1,0 +1,1 @@
+root = HorizontalBarChart(["2022", "2023", "2024"], [Series("Plan", [100, 120, 140]), Series("Actual", [90, 130, 150])], "grouped", "Value", "Year")

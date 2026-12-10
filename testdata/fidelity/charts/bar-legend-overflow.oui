@@ -1,0 +1,2 @@
+// width: 420
+root = BarChart(["A", "B"], [Series("Revenue from subscriptions", [1, 2]), Series("Revenue from services", [2, 3]), Series("Hardware revenue", [3, 1]), Series("Licensing", [2, 2]), Series("Other income", [1, 1])])

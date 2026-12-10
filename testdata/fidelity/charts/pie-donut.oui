@@ -1,0 +1,1 @@
+root = PieChart(["Rent", "Food", "Travel"], [1200, 450, 300], "donut")

@@ -1,0 +1,8 @@
+root = Stack([a, b, c, d])
+a = ContextCardBlock([c1, c2, c3])
+c1 = ContextCardItem("a", "Summary", "Short **bold** body")
+c2 = ContextCardItem(null, Tag("Hot", Icon("flame"), "md", "danger"), "Tagged card", "gray")
+c3 = ContextCardItem(null, "Image bg", "With an image", null, "http://127.0.0.1:9/bg.png", "A background")
+b = ContextCardBlock([c1, c2], "grid", true, @ToAssistant("ctx"))
+c = ContextCardBlock([c1, c2, c3, c1], "carousel", false, null, 10)
+d = ContextCardBlock([ContextCardItem(null, "", "Empty title"), ContextCardItem(null, Tag("Plain")), ContextCardItem(null, "unsafe", "js", null, "javascript:alert(1)", "x")])

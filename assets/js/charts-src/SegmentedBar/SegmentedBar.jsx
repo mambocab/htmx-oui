@@ -1,0 +1,241 @@
+import clsx from "../lib/clsx.js";
+import React, { useCallback, useMemo, useRef, useState } from "../lib/react.js";
+import { Separator } from "../ui/Separator/index.js";
+import { useTheme } from "../lib/theme.js";
+import { useChartShell } from "../hooks/core/useChartShell.js";
+import { ChartShell } from "../shared/core/ChartShell.jsx";
+import { DefaultLegend } from "../shared/core/DefaultLegend/DefaultLegend.jsx";
+import { ChartTooltip } from "../shared/core/PortalTooltip/ChartTooltip.jsx";
+import { StackedLegend } from "../shared/core/StackedLegend/index.js";
+import { MISSING_VALUE_LABEL, toChartNumber } from "../utils/chartValue.js";
+import { CHART_CLASS_PREFIX } from "../utils/constants.js";
+import { resolvePalette } from "../utils/paletteUtils.js";
+import { numberTickFormatter } from "../utils/styleUtils.js";
+import { segmentShare, segmentValue } from "./parts/segmentedBarGeometry.js";
+const CLASS_PREFIX = `${CHART_CLASS_PREFIX}-segmented-bar`;
+/**
+ * A thin div-based stacked progress bar — a faithful visual port of react-ui's
+ * `SingleStackedBar`. One horizontal track split into segments sized by SHARE
+ * OF TOTAL (value / Σ), the compact `DefaultLegend` by default. Hovering a segment (or a
+ * legend row) highlights it, dims the rest, and shows a value/percentage
+ * tooltip. Adapted to viz conventions: no named-palette `theme` prop (colors
+ * come from the react-ui `ThemeProvider` via `resolvePalette`), no in-track
+ * labels, no legend visibility toggle (openui only hover-highlights).
+ */
+export function SegmentedBar({
+  data,
+  categoryKey,
+  dataKey,
+  customPalette,
+  legend = true,
+  legendVariant = "default",
+  isAnimationActive = false,
+  className,
+  style,
+}) {
+  const containerRef = useRef(null);
+  const legendRef = useRef(null);
+  const [activeIndex, setActiveIndex] = useState(null);
+  const [hoveredKey, setHoveredKey] = useState(null);
+  const [tooltipPosition, setTooltipPosition] = useState(null);
+  const [isLegendExpanded, setIsLegendExpanded] = useState(false);
+  const { isPrinting, isEmpty, containerWidth } = useChartShell({
+    data,
+    showLegend: legend,
+    containerRef,
+    legendRef,
+  });
+  // Entrance/width tween gate: printing always snaps to the settled frame.
+  const animate = isAnimationActive && !isPrinting;
+  const { theme } = useTheme();
+  // Ordered ramp, one hue per segment by INPUT order — matches openui's
+  // `themePaletteName: 'barChartPalette'`.
+  const ramp = useMemo(
+    () => resolvePalette(theme, "barChartPalette", customPalette),
+    [theme, customPalette],
+  );
+  // Segments sized by share of the total (value / Σ), computed inline like
+  // openui. Keys disambiguate duplicate categories (LLMs re-emit them).
+  const segments = useMemo(() => {
+    if (!data || data.length === 0) return [];
+    const catKey = String(categoryKey);
+    const valKey = String(dataKey);
+    const values = data.map((row) => segmentValue(row[valKey]));
+    const total = values.reduce((sum, v) => sum + v, 0);
+    return data.map((row, index) => {
+      const share = segmentShare(values[index] ?? 0, total);
+      return {
+        key: `${String(row[catKey])}-${index}`,
+        label: String(row[catKey]),
+        value: values[index] ?? 0,
+        share,
+        percentage: share * 100,
+        color: ramp[index % ramp.length] ?? "#000000",
+        // No data: no segment, and the legend says "No data" (not 0%).
+        missing: toChartNumber(row[valKey]) === null,
+      };
+    });
+  }, [data, categoryKey, dataKey, ramp]);
+  const stackedLegendItems = useMemo(
+    () =>
+      segments.map((s) => ({
+        key: s.key,
+        label: s.label,
+        color: s.color,
+        value: s.value,
+        ...(s.missing ? { missing: true } : {}),
+      })),
+    [segments],
+  );
+  const legendItems = useMemo(
+    () =>
+      segments.map((s) => ({
+        key: s.key,
+        label: s.label,
+        color: s.color,
+        percentage: s.percentage,
+        ...(s.missing ? { missing: true } : {}),
+      })),
+    [segments],
+  );
+  // Position the tooltip at the top-center of a segment, in VIEWPORT coords
+  // (viz's ChartTooltip positions a virtual element by raw client rect).
+  const positionTooltipOver = useCallback((index) => {
+    // By index, not DOM position: a segment with no data isn't rendered.
+    const segmentEl = containerRef.current?.querySelector(
+      `.${CLASS_PREFIX}-segment[data-index="${index}"]`,
+    );
+    if (!segmentEl) return;
+    const rect = segmentEl.getBoundingClientRect();
+    setTooltipPosition({ x: rect.left + rect.width / 2, y: rect.top });
+  }, []);
+  const handleSegmentEnter = useCallback(
+    (index, e) => {
+      const segment = segments[index];
+      if (!segment) return;
+      setActiveIndex(index);
+      setHoveredKey(segment.key);
+      const rect = e.currentTarget.getBoundingClientRect();
+      setTooltipPosition({ x: rect.left + rect.width / 2, y: rect.top });
+    },
+    [segments],
+  );
+  const clearHover = useCallback(() => {
+    setActiveIndex(null);
+    setHoveredKey(null);
+    setTooltipPosition(null);
+  }, []);
+  // Legend-row hover ↔ segment: highlight the matching segment (dim the rest)
+  // and float the tooltip over it — the key↔index map.
+  const handleLegendHover = useCallback(
+    (key) => {
+      if (key === null) {
+        clearHover();
+        return;
+      }
+      const index = segments.findIndex((s) => s.key === key);
+      if (index < 0) return;
+      setActiveIndex(index);
+      setHoveredKey(key);
+      positionTooltipOver(index);
+    },
+    [segments, clearHover, positionTooltipOver],
+  );
+  const activeSegment = activeIndex !== null ? segments[activeIndex] : undefined;
+  return (
+    <ChartShell
+      containerRef={containerRef}
+      classPrefix={CLASS_PREFIX}
+      className={clsx(className, {
+        [`${CLASS_PREFIX}-container--gap`]: legend && legendVariant === "default",
+      })}
+      style={style ?? {}}
+      isEmpty={isEmpty}
+    >
+      {() => (
+        <>
+          <div className={CLASS_PREFIX} role="img" aria-label="Segmented bar">
+            {segments.map((segment, index) => {
+              // No data: no segment at all (not a zero-width sliver).
+              if (segment.missing) return null;
+              const isActive = activeIndex === null || activeIndex === index;
+              return (
+                <div
+                  key={segment.key}
+                  data-index={index}
+                  className={clsx(`${CLASS_PREFIX}-segment`, {
+                    [`${CLASS_PREFIX}-segment--animated`]: animate,
+                  })}
+                  style={{
+                    width: `${segment.percentage}%`,
+                    backgroundColor: segment.color,
+                    opacity: isActive ? 1 : 0.5,
+                  }}
+                  onMouseEnter={(e) => handleSegmentEnter(index, e)}
+                  onMouseLeave={clearHover}
+                >
+                  <div className={`${CLASS_PREFIX}-segment-line`} />
+                </div>
+              );
+            })}
+          </div>
+
+          {activeSegment && tooltipPosition && (
+            <ChartTooltip
+              label={activeSegment.label}
+              items={[
+                {
+                  name: "Value",
+                  value: activeSegment.missing
+                    ? MISSING_VALUE_LABEL
+                    : numberTickFormatter(activeSegment.value),
+                  color: activeSegment.color,
+                },
+                {
+                  name: "Percentage",
+                  value: activeSegment.missing ? "—" : `${activeSegment.percentage.toFixed(1)}%`,
+                  color: activeSegment.color,
+                },
+              ]}
+              viewportPosition={tooltipPosition}
+              placement="top"
+            />
+          )}
+
+          {legend && legendVariant === "default" && (
+            <>
+              <Separator />
+              <DefaultLegend
+                ref={legendRef}
+                items={legendItems}
+                isExpanded={isLegendExpanded}
+                setIsExpanded={setIsLegendExpanded}
+                containerWidth={containerWidth}
+                style={{ paddingTop: 0 }}
+              />
+            </>
+          )}
+
+          {legend && legendVariant === "stacked" && (
+            // Wrapper carries `legendRef` so `useChartShell`'s (required) legend
+            // measurement is attached in this mode too — the `default` variant
+            // attaches it via `DefaultLegend`. `StackedLegend` keeps its own
+            // class (and its `margin-top`), so the layout is unchanged.
+            <div ref={legendRef}>
+              <StackedLegend
+                items={stackedLegendItems}
+                activeKey={hoveredKey}
+                onItemHover={handleLegendHover}
+                layout="showMore"
+                separator
+                showTitle={false}
+                containerWidth={containerWidth}
+                className={`${CLASS_PREFIX}-stacked-legend`}
+              />
+            </div>
+          )}
+        </>
+      )}
+    </ChartShell>
+  );
+}

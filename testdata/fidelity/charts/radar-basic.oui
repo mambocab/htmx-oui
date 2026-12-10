@@ -1,0 +1,1 @@
+root = RadarChart(["Speed", "Power", "Range", "Armor", "Stealth"], [Series("Model X", [80, 60, 70, 50, 90]), Series("Model Y", [60, 85, 55, 75, 40])])

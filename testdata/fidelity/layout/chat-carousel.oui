@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([Carousel([[CardHeader("One", "1")], [CardHeader("Two", "2")], [CardHeader("Three", "3")], [CardHeader("Four", "4")]]), Carousel([[CardHeader("s")]], "sunk"), Separator("vertical", true)])

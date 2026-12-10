@@ -1,0 +1,1 @@
+root = LineChart(["A", "B", "C", "D", "E"], [Series("S", [1, 3, 2, 5, 4]), Series("T", [2, 2, 4, 1, 3])], "step")

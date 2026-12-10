@@ -1,0 +1,5 @@
+root = Stack([a, b, c, narrow])
+a = ImageBlock("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGOwqThBI8QwavSo0aNGjxo9avSo0UPRaABdL3rOQwPPywAAAABJRU5ErkJggg==", "Blue block")
+b = ImageBlock("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGOw2RJFI8QwavSo0aNGjxo9avSo0UPRaAC1/wWearhtkgAAAABJRU5ErkJggg==")
+c = ImageBlock("")
+narrow = Stack([ImageBlock("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGOwqThBI8QwavSo0aNGjxo9avSo0UPRaABdL3rOQwPPywAAAABJRU5ErkJggg==", "left"), ImageBlock("http://127.0.0.1:9/broken.png", "broken")], "row")

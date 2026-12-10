@@ -1,0 +1,1 @@
+root = Stack([PieChart(["a","b","c"], [1,2,3], "pie", "circular"), PieChart(["a","b"], [1,2], "donut", "circular"), PieChart([Slice("x", 3), Slice("y", 5)], [1,2])])

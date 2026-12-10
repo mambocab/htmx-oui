@@ -1,0 +1,7 @@
+root = Stack([s1, s2, s3, s4, s5, l1])
+s1 = Select("a", [SelectItem("x", "Ex"), SelectItem("y", "Why")])
+s2 = Select("b", [SelectItem("x", "Ex"), SelectItem("y")], "Pick", null, "y", "large")
+s3 = Select("c", [SelectItem("", "empty"), SelectItem("z", "Zed")], null, null, "q", "small")
+s4 = Select("d", [])
+s5 = Select("e", [SelectItem(1, "One"), SelectItem(2, "Two")], null, null, 2)
+l1 = Label("Just a label")

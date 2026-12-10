@@ -1,0 +1,1 @@
+root = ScatterChart([ScatterSeries("Cities", [Point(10, 20, 5), Point(30, 40, 15), Point(50, 10, 25)])])

@@ -1,0 +1,5 @@
+$show = true
+$hide = false
+root = Stack([a, b])
+a = Callout("success", "Saved", "Auto-dismisses.", $show)
+b = Callout("error", "Never", "hidden", $hide)

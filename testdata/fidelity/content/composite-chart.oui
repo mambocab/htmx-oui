@@ -1,0 +1,2 @@
+root = Stack([a])
+a = CompositeCardBlock([CompositeCardItem(null, Text("text", "Sales"), [LineChart(["a", "b", "c"], [Series("s", [1, 3, 2])]), MetricIndicatorWithStrikethrough("9", "x")]), CompositeCardItem(null, Text("text", "Bars"), [BarChart(["a", "b"], [Series("s", [2, 1])])])])

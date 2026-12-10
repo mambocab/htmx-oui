@@ -1,0 +1,14 @@
+#!/bin/sh
+# Installed by `just install-hooks` (core.hooksPath=.githooks). Runs `just pre-push`: the
+# checks the changes since the upstream branch (or origin/main) pick, working tree included
+# (under a minute). git passes the refs being pushed on stdin; they are not used.
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! command -v just >/dev/null 2>&1; then
+  echo "pre-push hook: just is not installed (README, Development); skip once with --no-verify" >&2
+  exit 1
+fi
+echo "pre-push hook: running just pre-push (skip once in an emergency: git push --no-verify)"
+just pre-push
+st=$?
+[ $st -eq 0 ] || echo "pre-push hook: just pre-push failed; fix it, or skip once with: git push --no-verify" >&2
+exit $st

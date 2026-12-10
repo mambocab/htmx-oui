@@ -1,0 +1,4 @@
+root = Stack([l1, l2, l3])
+l1 = ListBlock([ListItem("First", "Sub one"), ListItem("Second"), ListItem("Third", null, null, "Go", @ToAssistant("third"))])
+l2 = ListBlock([ListItem("Img", "s", {src: "data:image/gif;base64,R0lGODlhAQABAAAAACw=", alt: "pic"}), ListItem("NoImg")], "image", "small")
+l3 = ListBlock([ListItem("A"), ListItem("B", null, null, null, @ToAssistant("b"))], "number", "small")

@@ -1,0 +1,4 @@
+root = Stack([c1, c2, c3])
+c1 = Carousel([])
+c2 = Carousel([[CardHeader("A", "a"), Button("x")], [CardHeader("B")], [CardHeader("C")], [CardHeader("D")]], "sunk")
+c3 = Carousel([[Steps([StepsItem("s", "d")])], [Separator()]], "card")

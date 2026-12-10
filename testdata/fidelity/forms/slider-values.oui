@@ -1,0 +1,1 @@
+root = Stack([Slider("a", "continuous", 0, 100, null, [null, 20], "Null low end"), Slider("b", "continuous", 0, 100, null, [null], "Null value"), Slider("c", "discrete", 0, 100, 10, [true, "40"], "Not numbers"), Slider("d", "continuous", 0, 5000, null, ["1500", 2500], "String low end"), Slider("e", "continuous", 0, 100, null, [], "Empty")])

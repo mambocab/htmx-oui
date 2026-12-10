@@ -1,0 +1,2 @@
+// width: 340
+root = RadialChart(["Completed", "Remaining", "Skipped"], [60, 30, 10])

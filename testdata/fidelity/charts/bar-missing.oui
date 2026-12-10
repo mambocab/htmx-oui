@@ -1,0 +1,1 @@
+root = BarChart(["A", "B", "C", "D"], [Series("X", [1, null, 3, 4]), Series("Y", [null, 2, null, 5])])

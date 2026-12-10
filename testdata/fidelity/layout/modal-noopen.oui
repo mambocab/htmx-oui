@@ -1,0 +1,1 @@
+root = Stack([CardHeader("x"), Modal("No binding", null, [CardHeader("Hidden")])])

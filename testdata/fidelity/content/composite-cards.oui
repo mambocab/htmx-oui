@@ -1,0 +1,7 @@
+root = Stack([a, b, c])
+a = CompositeCardBlock([k1, k2, k3])
+k1 = CompositeCardItem("p1", ImageTextLarge("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGM4YWNDI8QwavSo0aNGjxo9avSo0UPRaADvge4fs7EFMgAAAABJRU5ErkJggg==", null, "Product one", "Great"), [Text("text", "Body text", "sub", "text", "lg"), BoldText("text", "Bold body"), MetricIndicatorInline("$5"), TagBlock(["a", "b"], "lg"), EntityList([{left: "k", right: "v"}], "default", {left: "H", right: "h"}, {left: "F", right: "f"}), IconText(Icon("check"), "success", "m", "Included")], {price: MetricIndicatorWithStrikethrough("$80", null, "$100"), button: Button("Buy", null, "primary", "normal", "large")})
+k2 = CompositeCardItem(null, IconText(Icon("box"), "info", "m", "Header icon"), [], {price: BoldText("number", "$20", null, "text", "lg")})
+k3 = CompositeCardItem(null, null, [Image("pic", "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGOwqThBI8QwavSo0aNGjxo9avSo0UPRaABdL3rOQwPPywAAAABJRU5ErkJggg==")])
+b = CompositeCardBlock([k1, k2], "grid", true, @ToAssistant("buy"), 8)
+c = CompositeCardBlock([k2, k3, k2], "carousel", false)

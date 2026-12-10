@@ -1,0 +1,1 @@
+root = Stack([Steps([]), Steps([StepsItem("", "**bold** only"), StepsItem("Long title that is quite long indeed and keeps going to wrap onto the next line maybe", "1. a\n2. b\n\n> quote\n\n```js\nconst x = 1;\n```")])])

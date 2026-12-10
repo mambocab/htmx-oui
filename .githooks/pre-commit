@@ -1,0 +1,13 @@
+#!/bin/sh
+# Installed by `just install-hooks` (core.hooksPath=.githooks). Runs `just pre-commit`: the
+# checks the changes in the working tree, index and untracked files pick (seconds).
+cd "$(git rev-parse --show-toplevel)" || exit 1
+if ! command -v just >/dev/null 2>&1; then
+  echo "pre-commit hook: just is not installed (README, Development); skip once with --no-verify" >&2
+  exit 1
+fi
+echo "pre-commit hook: running just pre-commit (skip once in an emergency: git commit --no-verify)"
+just pre-commit
+st=$?
+[ $st -eq 0 ] || echo "pre-commit hook: just pre-commit failed; fix it, or skip once with: git commit --no-verify" >&2
+exit $st

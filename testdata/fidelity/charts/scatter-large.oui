@@ -1,0 +1,1 @@
+root = ScatterChart([ScatterSeries("Revenue", [Point(1000000, 2500000), Point(5000000, 12000000), Point(9000000, 30000000)]), ScatterSeries("Cost", [Point(2000000, 1000000), Point(7000000, 8000000)])], "Spend", "Return")

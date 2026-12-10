@@ -1,0 +1,1 @@
+root = ScatterChart([ScatterSeries("Group A", [Point(1, 2), Point(2, 3.5), Point(3, 3), Point(4, 5.2), Point(5, 4.8)]), ScatterSeries("Group B", [Point(1.5, 1), Point(2.5, 2.2), Point(3.5, 1.8), Point(4.5, 3.1)])], "Hours", "Score")

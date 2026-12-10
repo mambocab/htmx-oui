@@ -1,0 +1,1 @@
+root = RadialChart(["Mon", "Tue", "Wed", "Thu"], [80, 55, 95, 40])

@@ -1,0 +1,1 @@
+root = Form("f", Buttons([Button("Send")]), [EditableTable("t", [{type: "select", key: "s", header: "S", options: [{value: "a", label: "A"}]}, {type: "text", key: "x", header: "X"}], [{id: "1", values: ["a", "hello"]}])])

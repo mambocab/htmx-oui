@@ -1,0 +1,8 @@
+root = Stack([a, b, c, d])
+a = SnippetCardBlock([s1, s2, s3])
+s1 = SnippetCardItem("one", IconText(Icon("clock"), "info", "m", "Duration", "Total time"), Text("text", "3h 20m"))
+s2 = SnippetCardItem(null, ImageText("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAB4AAAAUCAIAAAAVyRqTAAAAH0lEQVR4nGM4YWNDI8QwavSo0aNGjxo9avSo0UPRaADvge4fs7EFMgAAAABJRU5ErkJggg==", null, "Owner", "Team lead"), BoldText("number", "42"))
+s3 = SnippetCardItem(null, IconText(Icon("map-pin"), "neutral", "m", "Location"))
+b = SnippetCardBlock([SnippetCardItem(null, IconText(Icon("star"), "warning", "m", "Rating"), Text("text", "4.8", "of 5")), SnippetCardItem(null, IconText(Icon("users"), "neutral", "m", "Guests"))], "grid", false, @ToAssistant("pick"), 24)
+c = SnippetCardBlock([SnippetCardItem("x", IconText(Icon("info"), "neutral", "m", "A very very long title that will certainly be truncated in a narrow snippet card", "And a very long subtitle that also gets truncated for sure in this layout"), Text("text", "A long value that is quite long too")), SnippetCardItem(null, IconText(Icon("info"), "neutral", "m", "Short"))], "grid", true, null, "2rem")
+d = SnippetCardBlock([SnippetCardItem(null, IconText(Icon("a-arrow-down"), "neutral", "m", "Four")), SnippetCardItem(null, IconText(Icon("bell"), "neutral", "m", "Items")), SnippetCardItem(null, IconText(Icon("bell"), "neutral", "m", "In")), SnippetCardItem(null, IconText(Icon("bell"), "neutral", "m", "Grid"))])

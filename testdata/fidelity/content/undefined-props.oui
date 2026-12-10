@@ -1,0 +1,11 @@
+$o = {a: 1}
+$l = [1]
+root = Stack([t1, t2, t3, c1, tb, tbl, txt, sw])
+t1 = Tag("absent variant", null, "md", $o.b)
+t2 = Tag("null variant", null, "md", null)
+t3 = Tag("size undefined", null, $l[5], "info")
+c1 = Carousel([[TextContent("slide")]], $o.missing)
+tb = TagBlock(["a", $l[5], "c"])
+tbl = Table([Col("c", [$l[5], "x", $o.b]), Col("d", [1, 2, 3])])
+txt = TextContent("v" + $o.b + $l[5])
+sw = Switch("s", "Label", $o.b)

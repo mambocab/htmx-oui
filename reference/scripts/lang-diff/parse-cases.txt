@@ -1,0 +1,365 @@
+root = Stack([a, b])
+---
+root = Stack([TextContent("a\tbé\x41\q")])
+---
+root = Stack([TextContent('single')])
+---
+root = Stack([TextContent("unterminated)])
+---
+root = Stack([TextContent("multi
+line")])
+---
+root=Stack([TextContent("x")]);a=TextContent("y")
+---
+root = Stack([a])
+a = TextContent("1")
+a = TextContent("2")
+---
+root = Stack([a])
+a = b
+b = a
+---
+root = Stack([a])
+a = root
+---
+$x = 1
+$x = 2
+root = Stack([TextContent("" + $x)])
+---
+root = Stack([TextContent(1 + 2 * 3 - 4 / 2 % 3)])
+---
+root = Stack([TextContent(-1), TextContent(!true), TextContent(1 == 1 ? "a" : "b")])
+---
+root = Stack([TextContent(1 < 2 && 3 >= 2 || false)])
+---
+root = Stack([TextContent({a: 1, "b": 2, c: [1,2,]}.a)])
+---
+root = Stack([TextContent([1,2,3][0])])
+---
+root = Stack([TextContent(x.y.z)])
+x = {y: {z: "deep"}}
+---
+root = Stack([TextContent("a", "large", "extra", "more")])
+---
+root = Stack([TextContent()])
+---
+root = Stack([TextContent(null)])
+---
+root = Stack([Button()])
+---
+root = Stack([Button("a", null, "bogus")])
+---
+root = Stack([Button("a", @ToAssistant("x"), "primary")])
+---
+root = Stack([Button("a", Action([@ToAssistant("x"), @OpenUrl("http://x")]))])
+---
+root = Stack([Button("a", Action([@Set($x, 1), @Reset($x), @Run(q)]))])
+$x = 0
+q = Query("t", {a: $x}, [])
+---
+root = Stack([Button("a", @Nope("x"))])
+---
+root = Stack([TextContent(@Count([1,2,3]))])
+---
+root = Stack([TextContent(@Unknown(1))])
+---
+root = Stack([@Each([1,2], "i", TextContent("" + i))])
+---
+root = Stack(@Each([1,2], "i", TextContent("" + i)))
+---
+root = Stack([TextContent(@Each)])
+---
+root = Stack
+---
+root = "string"
+---
+root = [1,2]
+---
+x = Stack([])
+---
+card = Card([TextContent("no root")])
+---
+root = Card([TextContent("root is card")])
+---
+root = TextContent("root is text")
+---
+
+---
+// only comment
+---
+# hash comment
+root = Stack([])
+---
+root = Stack([]) // trailing
+---
+/* block */ root = Stack([])
+---
+```
+root = Stack([TextContent("fenced")])
+```
+---
+Here is the UI:
+```openui
+root = Stack([TextContent("fenced")])
+```
+done
+---
+```openui-lang
+root = Stack([TextContent("fenced")])
+---
+root = Stack([
+  TextContent("a"),
+  TextContent("b")
+])
+---
+root = Stack([a,
+---
+root = Stack([a, b
+b = TextContent("x")
+---
+root = Stack([TextContent("a" "b")])
+---
+root = Stack([TextContent("a"),, TextContent("b")])
+---
+root = Stack([TextContent(1e3), TextContent(.5), TextContent(1.), TextContent(0x10), TextContent(1_000)])
+---
+root = Stack([TextContent(true), TextContent(false), TextContent(undefined)])
+---
+root = Stack([TextContent($missing)])
+---
+root = Stack([Input("n", "p", "text", null, $v)])
+---
+root = Stack([Input("n", "p", "text", null, "notbinding")])
+---
+$v = "x"
+root = Stack([Input("n", "p", "text", {required: true, minLength: 2}, $v)])
+---
+root = Stack([Form("f", Buttons([Button("go")]), [FormControl("L", Input("n"))])])
+---
+root = Stack([Tabs([TabItem("a", "A", [TextContent("x")])])])
+---
+root = Stack([Tabs([TextContent("x")])])
+---
+root = Stack([Table([Col("A", [1,2]), Col("B", ["x","y"])])])
+---
+root = Stack([BarChart(["a"], [Series("s", [1])])])
+---
+root = Stack([BarChart("a", "b")])
+---
+root = Stack([Stack([], "row", "m", "center", "between", true)])
+---
+root = Stack([], "diagonal")
+---
+root = Stack(1)
+---
+root = Stack({a: 1})
+---
+root = Stack([1, "a", true, null])
+---
+root = Stack([Series("s", [1])])
+---
+root = Stack([Card([Card([TextContent("nested")])])])
+---
+root = Stack([a]) a = TextContent("same line")
+---
+root = Stack([a])
+  a = TextContent("indented")
+---
+Root = Stack([])
+---
+root = stack([])
+---
+1root = Stack([])
+---
+root == Stack([])
+---
+root = Stack([])
+root = Card([])
+---
+root = Stack([q.data])
+q = Query("tool")
+---
+q = Query("tool", {}, {rows: []}, 5)
+root = Stack([TextContent(q.rows.length)])
+---
+m = Mutation("tool", {a: 1})
+root = Stack([Button("go", Action([@Run(m)]))])
+---
+q = Query()
+root = Stack([])
+---
+q = Query(1)
+root = Stack([])
+---
+a = Query("t", {x: b.y})
+b = Query("t", {x: a.y})
+root = Stack([TextContent(a.z)])
+---
+root = Stack([TextContent(a ? "y" : "n")])
+---
+root = $t ? Stack([]) : Card([])
+$t = true
+---
+root = Stack([$t ? TextContent("a") : null])
+$t = true
+---
+root = Stack([TextContent("a") , ])
+---
+root = Stack([TextContent("é😀\n")])
+---
+root = Stack([TextContent("\u{1F600}")])
+---
+root = Stack([TextContent("a" + 1 + true + null)])
+---
+root = Stack([TextContent(@Sum([1,2]) + @Avg([1,2]) + @Min([1]) + @Max([2]))])
+---
+root = Stack([TextContent(@Filter([{a:1}], "a", "==", 1))])
+---
+root = Stack([TextContent(@Sort([3,1]) )])
+---
+root = Stack([TextContent(@Round(1.5)), TextContent(@Abs(-1)), TextContent(@Floor(1.5)), TextContent(@Ceil(1.2))])
+---
+root = Stack([TextContent(a.b.c)])
+---
+root = Stack([TextContent(name: "x")])
+---
+root = Stack(children: [TextContent("x")])
+---
+root = Stack([TextContent("x")], direction="row")
+---
+root = Stack([Callout("info", "T", "D")])
+---
+root = Stack([Callout("nope", "T", "D")])
+---
+root = Stack([Image("alt")])
+---
+root = Stack([Slider("s", "continuous", 0, 100)])
+---
+root = Stack([Select("s", [SelectItem("a", "A")])])
+---
+root = Stack([Select("s", [TextContent("a")])])
+---
+root = Stack([Modal("T", $open, [TextContent("x")])])
+$open = false
+---
+root = Stack([a.b])
+a = TextContent("x")
+---
+root = Stack([a[0]])
+a = [TextContent("x")]
+---
+root = Stack(a)
+a = [TextContent("x"), TextContent("y")]
+---
+root = Stack([...a])
+a = [TextContent("x")]
+---
+root = Stack([TextContent(`template`)])
+---
+root = Stack([TextContent("a")]))
+---
+root = Stack([TextContent("a")]]
+---
+root = Stack([(TextContent("a"))])
+---
+root = Stack([TextContent(("a"))])
+---
+root = Stack([TextContent(1 ?? 2)])
+---
+root = Stack([TextContent(a?.b)])
+---
+root = Stack([TextContent(1 != 2), TextContent(1 === 1), TextContent(1 !== 1)])
+---
+root = Stack([TextContent(not true)])
+---
+root = Stack([TextContent(true and false)])
+---
+$a.b = 1
+root = Stack([])
+---
+$ = 1
+root = Stack([])
+---
+root = Stack([TextContent($)])
+---
+root = Stack([@ToAssistant("x")])
+---
+root = Stack([Action([@ToAssistant("x")])])
+---
+root = Stack([Button("x", "notaction")])
+---
+root = Stack([Button("x", [@ToAssistant("a")])])
+---
+root = Stack([Button("x", @ToAssistant())])
+---
+root = Stack([Button("x", @ToAssistant("a", "b", "c"))])
+---
+root = Stack([Button("x", @OpenUrl())])
+---
+root = Stack([Button("x", @Set($y))])
+---
+root = Stack([Button("x", @Set(y, 1))])
+---
+root = Stack([Button("x", @Run("q"))])
+---
+root = Stack([Button("x", @Run(nope))])
+---
+root = Stack([Button("x", @Reset())])
+---
+root = Stack([TextContent("a")])
+extra = TextContent("orphan")
+$unused = 1
+uq = Query("t")
+---
+root = Stack([TextContent(@Each([1], "i", i))])
+---
+root = Stack([@Each(items, "it", Card([TextContent(it.name)]))])
+items = [{name: "a"}, {name: "b"}]
+---
+root = Stack([TextContent(@Count(@Filter(items, "a", ">", 1)))])
+items = [{a: 1}, {a: 2}]
+---
+root = Stack([TextContent("x")])\r\na = 1
+---
+root	=	Stack([	TextContent("tabs")	])
+---
+root = Stack([TextContent("a")]) trailing garbage
+---
+garbage before
+root = Stack([TextContent("a")])
+---
+root = Stack([TextContent("a")])
+this is prose, not a statement
+b = TextContent("after prose")
+---
+root = Stack([b])
+this is prose = not really
+b = TextContent("after prose")
+---
+root = Stack([TextContent(1 +)])
+---
+root = Stack([TextContent(* 2)])
+---
+root = Stack([TextContent(a.)])
+---
+root = Stack([TextContent(.a)])
+---
+root = Stack([TextContent(a..b)])
+---
+root = Stack([TextContent([1,2].length)])
+---
+root = Stack([TextContent("abc".length)])
+---
+root = Stack([TextContent(null.x)])
+---
+root = Stack([TextContent({}.x.y)])
+---
+root = Stack([TextContent(1 / 0), TextContent(0 / 0), TextContent(-0)])
+---
+root = Stack([TextContent(0.1 + 0.2), TextContent(1e21), TextContent(1e-7), TextContent(123456789012345680000)])
+---
+root = Stack([TextContent("5" * "2"), TextContent("5" + 2), TextContent("a" - 1), TextContent(true + 1)])
+---
+root = Stack([TextContent("10" < "9"), TextContent(10 < "9"), TextContent(null == undefined), TextContent(null == 0), TextContent("1" == 1)])
+---
+root = Stack([TextContent([] + []), TextContent({} + ""), TextContent([1,2] + "")])

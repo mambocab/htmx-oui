@@ -1,0 +1,2 @@
+// lib: chat
+root = Card([CardHeader("Title"), TextContent("Hello [1] world [2]"), Separator()], [{title: "Example", sourceName: "Ex", url: "https://example.com/a"}, {title: "No url", sourceName: "Plain"}])

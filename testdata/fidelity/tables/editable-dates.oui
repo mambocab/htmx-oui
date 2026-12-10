@@ -1,0 +1,1 @@
+root = EditableTable("d", [{type: "date-single", key: "d", header: "Date", width: 200}, {type: "select", key: "s", header: "No options"}], [{id: "1", values: ["2024-02-29T23:30:00Z", "a"]}, {id: "2", values: ["March 7, 2023", ""]}, {id: "3", values: [0, 0]}, {id: "4", values: ["0099-05-01", "x"]}, {id: "5", values: ["garbage", 1]}])

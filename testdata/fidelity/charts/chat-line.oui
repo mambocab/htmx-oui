@@ -1,0 +1,2 @@
+// lib: chat
+root = LineChart(["A", "B", "C"], [Series("S", [1, 2, 3])])

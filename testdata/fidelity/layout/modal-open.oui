@@ -1,0 +1,3 @@
+$show = true
+root = Stack([Button("Open"), m])
+m = Modal("Edit item", $show, [CardHeader("Body"), Button("Save")], "lg")

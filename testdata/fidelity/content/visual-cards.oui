@@ -1,0 +1,7 @@
+root = Stack([a, b, c])
+a = VisualCardBlock([v1, v2, v3])
+v1 = VisualCardItem(BoldText("text", "Paris", "France"), "p", "http://127.0.0.1:9/paris.jpg", Tag("Trending", Icon("trending-up"), "sm", "info"), "Eiffel tower")
+v2 = VisualCardItem(BoldText("text", "Rome"))
+v3 = VisualCardItem(BoldText("text", "Tokyo", "Japan"), null, null, Tag("New"))
+b = VisualCardBlock([v1, v2], "grid", true, @ToAssistant("go"), "1rem")
+c = VisualCardBlock([v1, v2, v3, v1, v2], "carousel")

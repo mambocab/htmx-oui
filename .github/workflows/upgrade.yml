@@ -1,0 +1,82 @@
+# Upgrade canary: what would break with upstream's latest release. Weekly (and by hand), it
+# installs the latest @openuidev packages in reference/, regenerates the assets htmx-oui embeds
+# (library specs, CSS, prompts, icons, the text pipeline, the Go tables generated from
+# upstream's code), and runs the Go tests, fidelity, lang-diff and the coverage gate against
+# them. It changes nothing in the repository: the job fails when a check fails, and the log
+# shows what the new version changed (versions, `git diff --stat` of the generated files).
+# To take an upgrade, do the same locally (README, Development) and commit the results.
+name: upgrade canary
+
+on:
+  schedule:
+    - cron: "41 5 * * 1"
+  workflow_dispatch:
+
+jobs:
+  canary:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 90
+    env:
+      OUI_LOGS: ${{ github.workspace }}/check-logs
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-go@v5
+        with:
+          go-version-file: go.mod
+          cache-dependency-path: go.sum
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - uses: extractions/setup-just@v2
+        with:
+          just-version: 1.43.0
+
+      - name: Latest upstream packages
+        working-directory: reference
+        run: |
+          npm ci
+          npm install --no-save @openuidev/lang-core@latest @openuidev/react-lang@latest \
+            @openuidev/react-ui@latest @openuidev/react-headless@latest
+          node -e 'for (const p of ["lang-core", "react-lang", "react-ui", "react-headless"]) console.log("@openuidev/" + p, require("@openuidev/" + p + "/package.json").version)'
+
+      - name: Reference bundle
+        run: just ref-bundle
+
+      - name: Regenerate the assets
+        run: |
+          (cd reference && node scripts/gen-assets.mjs && node scripts/gen-icons.mjs && npm run build:ssr)
+          go generate ./internal/lang
+          git diff --stat
+          cat assets/upstream/VERSIONS.json
+
+      - name: Playwright and Chromium
+        run: |
+          npm i -g playwright@1.63.0
+          npx --yes playwright@1.63.0 install --with-deps chromium
+
+      - name: go test
+        if: always()
+        run: just go-test
+
+      - name: fidelity
+        if: always()
+        run: just fidelity
+
+      - name: lang-diff
+        if: always()
+        run: just lang-diff --count 500
+
+      - name: coverage gate
+        if: always()
+        run: just coverage-gate
+
+      - name: Upload failure logs
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: upgrade-canary-logs
+          path: check-logs
+          if-no-files-found: ignore

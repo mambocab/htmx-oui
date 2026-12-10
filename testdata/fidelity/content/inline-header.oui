@@ -1,0 +1,4 @@
+root = Stack([a, b, c])
+a = InlineHeader("Heading **bold**", "A short *description*")
+b = InlineHeader("Only heading")
+c = InlineHeader("")

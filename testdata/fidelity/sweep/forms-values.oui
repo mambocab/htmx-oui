@@ -1,0 +1,5 @@
+$r = "b"
+$sw = {x: true}
+$cb = {q: true}
+$sl = [30]
+root = Stack([Form("f", Buttons([Button("Go", @ToAssistant("go"))], "column"), [FormControl("R", RadioGroup("r", [RadioItem("A","d","a"), RadioItem("B","d","b")], "a", {required: true}, $r)), FormControl("S", SwitchGroup("s", [SwitchItem("X","d","x"), SwitchItem("Y","d","y", true)], "clear", $sw)), FormControl("C", CheckBoxGroup("c", [CheckBoxItem("Q","d","q"), CheckBoxItem("W","d","w", true)], {required: true}, $cb)), FormControl("Sl", Slider("sl", "discrete", 0, 100, 10, [20], "L", {min: 10}, $sl)), FormControl("Ch", Chips("ch", "multiple", [ChipItem("a","A", Icon("star")), ChipItem("b","B", null, true)], {required: true}, ["a"])), FormControl("O", OptionCards("o", "single", [OptionCard("a","A","s", Icon("star")), OptionCard("b","B","s", Image("alt", "https://x.test/i.png"), true)], {required: true}, "a")), FormControl("Sel", Select("sel", [SelectItem("a","A")], "pick", {required: true}, null, "medium")), FormControl("I", Input("p", "pw", "password")), FormControl("N", Input("n", "num", "number", {min: 3})), FormControl("U", Input("u", "url", "url", {url: true}))])])

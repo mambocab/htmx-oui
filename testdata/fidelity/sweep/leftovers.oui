@@ -1,0 +1,1 @@
+root = Stack([Card([TextContent("a"), TextContent("b")], "card", "row", "s"), EntityList([{left: "Apples", right: "3", rightVariant: "number"}], "default", {left: "Fruit", right: "Count", rightVariant: "number"}, {left: "Total", right: "3", rightVariant: "number"}), ListBlock([ListItem("One"), ListItem("Two")], "number", "default"), Slice("x", 3)])

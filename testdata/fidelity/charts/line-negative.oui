@@ -1,0 +1,1 @@
+root = LineChart(["Q1", "Q2", "Q3", "Q4"], [Series("Net", [-20, 15, -5, 30])], "natural", "", "", 240)

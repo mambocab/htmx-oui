@@ -1,0 +1,3 @@
+root = Stack([tabs, empty])
+tabs = Tabs([TabItem("a", "Alpha quarterly report", [CardHeader("A")]), TabItem("b", "Beta numbers overview", [CardHeader("B")]), TabItem("c", "Gamma long label here", [CardHeader("C")]), TabItem("d", "Delta even longer label", [CardHeader("D")]), TabItem("e", "Epsilon", [CardHeader("E")]), TabItem("f", "", [CardHeader("F")]), TabItem("g", "Zeta extra wide trigger", [])])
+empty = Tabs([])

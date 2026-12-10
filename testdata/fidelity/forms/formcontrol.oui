@@ -1,0 +1,6 @@
+root = Stack([f])
+f = Form("fc", Buttons([Button("Send")]), [c1, c2, c3, c4])
+c1 = FormControl("Required", Input("a", "type", null, {required: true}), "Some hint")
+c2 = FormControl("Not required", Input("b", null, null, {required: false, minLength: 2}))
+c3 = FormControl("No hint", TextArea("c"))
+c4 = FormControl("Long label that goes on and on and on to see how wrapping works in the label area of a form control", Input("d"), "A long hint that also goes on for a while to check wrapping of the hint text below the input field")

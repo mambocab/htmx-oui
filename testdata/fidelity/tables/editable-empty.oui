@@ -1,0 +1,1 @@
+root = Stack([EditableTable(), EditableTable("x", [{type: "text", key: "a", header: "A"}], []), TextContent("after")])

@@ -1,0 +1,8 @@
+root = Stack([a, b, c, d, e, f, g])
+a = TextContent("Hello **world** with a [link](https://example.com) and `code`.")
+b = TextContent("Small text", "small")
+c = TextContent("Default text", "default")
+d = TextContent("Large text\nwith a break", "large")
+e = TextContent("Small heavy", "small-heavy")
+f = TextContent("# Large heavy\n\n- one\n- two", "large-heavy")
+g = TextContent("")

@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), CardHeader(1, true), TextContent("after")])

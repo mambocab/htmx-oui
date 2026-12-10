@@ -1,0 +1,1 @@
+root = LineChart(["Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"], [Series("Views", [120, 180, 150, 210, 260, 190, 230]), Series("Clicks", [30, 45, 40, 60, 75, 50, 65])])

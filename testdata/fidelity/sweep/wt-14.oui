@@ -1,0 +1,1 @@
+root = Stack([TextContent("before"), Table([Col(1, "notarray"), Col("L", [1, "two", null, true, {a:1}, [1,2]], "number")]), TextContent("after")])

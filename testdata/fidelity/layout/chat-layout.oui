@@ -1,0 +1,5 @@
+// lib: chat
+root = Card([tabs, acc, car])
+tabs = Tabs([TabItem("x", "X", [CardHeader("x body")]), TabItem("y", "Y", [CardHeader("y")])])
+acc = Accordion([AccordionItem("p", "P", [CardHeader("p body")])])
+car = Carousel([[CardHeader("c1")], [CardHeader("c2")]], "card")
